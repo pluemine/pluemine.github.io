@@ -1,0 +1,242 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+@plugin "@tailwindcss/typography";
+
+@theme inline {
+  --color-accent: var(--accent-9);
+  --color-accent-subtle: var(--accent-3);
+  --color-accent-muted: var(--accent-6);
+  --color-accent-strong: var(--accent-11);
+  --color-accent-fg: var(--accent-contrast);
+
+  --color-canvas: var(--canvas-1);
+  --color-canvas-raised: var(--canvas-2);
+  --color-canvas-overlay: var(--canvas-3);
+
+  --color-ink: var(--ink-12);
+  --color-ink-secondary: var(--ink-11);
+  --color-ink-muted: var(--ink-9);
+  --color-ink-placeholder: var(--ink-7);
+  --color-ink-disabled: var(--ink-6);
+
+  --color-line: var(--line-6);
+  --color-line-strong: var(--line-8);
+
+  --shadow-premium: var(--shadow-color);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+
+  --font-sans: var(--font-sans-var), var(--font-thai-var), sans-serif;
+  --font-mono: var(--font-mono-var), monospace;
+}
+
+@layer base {
+  :root {
+    --canvas-1: oklch(99% 0 0);
+    --canvas-2: oklch(96.5% 0 0);
+    --canvas-3: oklch(92.5% 0 0);
+
+    --ink-12: oklch(12% 0 0);
+    --ink-11: oklch(32% 0 0);
+    --ink-9: oklch(50% 0 0);
+    --ink-7: oklch(68% 0 0);
+    --ink-6: oklch(84% 0 0);
+
+    --line-6: oklch(93% 0 0);
+    --line-8: oklch(86% 0 0);
+
+    --shadow-color:
+      0 1px 2px rgba(0, 0, 0, 0.025), 0 18px 40px -28px rgba(0, 0, 0, 0.18);
+
+    --accent-3: oklch(94% 0 0);
+    --accent-6: oklch(72% 0 0);
+    --accent-9: oklch(18% 0 0);
+    --accent-11: oklch(8% 0 0);
+    --accent-contrast: oklch(100% 0 0);
+    --accent: var(--accent-9);
+    --accent-foreground: var(--accent-contrast);
+    --color-accent-hover: var(--accent-11);
+    --color-accent-foreground: var(--accent-contrast);
+    --color-accent-soft-foreground: var(--accent-9);
+  }
+
+  .dark {
+    --canvas-1: oklch(0% 0 0);
+    --canvas-2: oklch(13.5% 0 0);
+    --canvas-3: oklch(19% 0 0);
+
+    --ink-12: oklch(96% 0 0);
+    --ink-11: oklch(78% 0 0);
+    --ink-9: oklch(58% 0 0);
+    --ink-7: oklch(40% 0 0);
+    --ink-6: oklch(28% 0 0);
+
+    --line-6: oklch(27% 0 0);
+    --line-8: oklch(39% 0 0);
+
+    --shadow-color:
+      0 1px 2px rgba(0, 0, 0, 0.35), 0 22px 44px -32px rgba(0, 0, 0, 0.9);
+
+    --accent-3: oklch(18% 0 0);
+    --accent-6: oklch(44% 0 0);
+    --accent-9: oklch(96% 0 0);
+    --accent-11: oklch(100% 0 0);
+    --accent-contrast: oklch(0% 0 0);
+    --accent: var(--accent-9);
+    --accent-foreground: var(--accent-contrast);
+    --color-accent-hover: var(--accent-11);
+    --color-accent-foreground: var(--accent-contrast);
+    --color-accent-soft-foreground: var(--accent-9);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+    background-color: var(--canvas-1);
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.8;
+    background-image:
+      linear-gradient(
+        to bottom,
+        color-mix(in oklch, var(--canvas-2) 45%, transparent),
+        transparent 28rem
+      ),
+      linear-gradient(
+        to right,
+        color-mix(in oklch, var(--line-6) 42%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklch, var(--line-6) 42%, transparent) 1px,
+        transparent 1px
+      );
+    background-size:
+      auto,
+      56px 56px,
+      56px 56px;
+    mask-image: linear-gradient(to bottom, black, transparent 70%);
+  }
+
+  .dark body::before {
+    background-image:
+      linear-gradient(
+        to bottom,
+        color-mix(in oklch, var(--canvas-2) 48%, transparent),
+        transparent 28rem
+      ),
+      linear-gradient(
+        to right,
+        color-mix(in oklch, var(--line-6) 50%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklch, var(--line-6) 50%, transparent) 1px,
+        transparent 1px
+      );
+  }
+
+  [data-theme-switching],
+  [data-theme-switching] *,
+  [data-theme-switching] *::before,
+  [data-theme-switching] *::after {
+    transition-property: none !important;
+    transition-duration: 0ms !important;
+    transition-delay: 0ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+
+@utility text-h1 {
+  @apply text-4xl leading-none md:text-5xl lg:text-6xl font-semibold tracking-normal text-ink;
+}
+@utility text-h2 {
+  @apply text-3xl leading-none md:text-4xl lg:text-5xl font-semibold tracking-normal text-ink;
+}
+@utility text-h3 {
+  @apply text-lg leading-snug md:text-xl font-semibold tracking-normal text-ink;
+}
+@utility text-body {
+  @apply text-base leading-normal text-ink-secondary;
+}
+@utility text-body-sm {
+  @apply text-sm leading-normal text-ink-secondary;
+}
+@utility text-label {
+  @apply text-xs font-medium tracking-normal;
+}
+@utility text-caption {
+  @apply text-xs font-medium tracking-normal;
+}
+@utility text-ui {
+  @apply text-sm font-medium tracking-normal;
+}
+@utility text-card-title {
+  @apply text-base leading-tight font-semibold tracking-normal text-ink;
+}
+@utility section-header {
+  @apply flex flex-col gap-4;
+}
+@utility section-header-prefix {
+  @apply flex items-center gap-3;
+}
+@utility section-header-prefix-text {
+  @apply text-label text-accent;
+}
+@utility section-container {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-6;
+}
+
+@layer components {
+  .link-arrow-icon {
+    transform: translate3d(0, 0, 0);
+    transition:
+      transform 250ms var(--ease-out-quart),
+      color 150ms var(--ease-out);
+    will-change: transform;
+  }
+
+  .group:hover .link-arrow-icon {
+    transform: translate3d(2px, -2px, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .link-arrow-icon {
+      transition-property: color;
+      will-change: auto;
+    }
+
+    .group:hover .link-arrow-icon {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
