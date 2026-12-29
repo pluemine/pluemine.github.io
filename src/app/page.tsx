@@ -7,6 +7,7 @@ import type { Content, Site } from '@/content/schema';
 import { About } from '@/site/about/about';
 import { CertificateViewer } from '@/site/certificates/certificate-viewer';
 import { Certificates } from '@/site/certificates/certificates';
+import { Contact } from '@/site/contact/contact';
 import { Experience } from '@/site/experience/experience';
 import { SitePage } from '@/site/frame/site-page';
 import { Facts } from '@/site/home/facts';
@@ -26,7 +27,7 @@ const sections: Record<SectionId, (title: string, content: Content) => ReactNode
   certificates: (title, { certificates }) =>
     certificates.length > 0 && <Certificates title={title} certificates={certificates} />,
   writing: (title, { posts }) => posts.length > 0 && <Writing title={title} posts={posts} />,
-  contact: () => null,
+  contact: (title, { profile }) => <Contact title={title} profile={profile} />,
 };
 
 export default function Home() {
