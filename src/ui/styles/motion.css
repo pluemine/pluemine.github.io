@@ -56,6 +56,28 @@
   animation-name: draw;
 }
 
+/* Between two pages only what is on both of them moves, and the rest is simply replaced. */
+:root {
+  view-transition-name: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--duration-move);
+  animation-timing-function: var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;

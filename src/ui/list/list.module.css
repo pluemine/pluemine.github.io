@@ -16,6 +16,12 @@
   --row-start: 0px;
 }
 
+.narrow {
+  --label-width: 112px;
+  --columns: var(--label-width) minmax(0, 1fr) 0 var(--column-mark);
+  --row-start: calc(var(--label-width) + var(--gutter));
+}
+
 .inset {
   border-bottom: 0;
 }
