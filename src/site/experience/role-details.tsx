@@ -7,7 +7,7 @@ import { Icon } from '@/ui/icon/icon';
 import { Mark } from '@/ui/icon/mark';
 import { Link } from '@/ui/link/link';
 import { CertificateLink } from '../certificates/certificate-viewer';
-import { hrefOfPost } from '../writing/writing';
+import { hrefOfPost } from '../writing/posts';
 import styles from './role-details.module.css';
 
 const linesOf = (text: string | string[]) => (typeof text === 'string' ? [text] : text);

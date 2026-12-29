@@ -1,0 +1,31 @@
+.post {
+  max-width: 720px;
+  padding-block: var(--space-6) var(--section-space);
+  margin-inline: auto;
+}
+
+.post h1 {
+  margin-block: var(--space-6) var(--space-4);
+  font: var(--type-headline);
+  letter-spacing: var(--tracking-headline);
+}
+
+.summary {
+  color: var(--color-ink-secondary);
+}
+
+.facts {
+  margin-top: var(--space-3);
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+}
+
+.text {
+  margin-block: var(--space-12) var(--space-16);
+}
+
+@media (width < 768px) {
+  .post {
+    padding-top: var(--space-2);
+  }
+}

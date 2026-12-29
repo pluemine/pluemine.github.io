@@ -1,0 +1,41 @@
+.lines {
+  display: grid;
+  gap: var(--space-8);
+  margin-block: var(--space-6);
+  color: var(--color-ink);
+}
+
+.lines figcaption,
+.facts {
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+}
+
+.facts {
+  display: block;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-3) var(--space-4);
+  align-items: end;
+}
+
+.row b {
+  font: 300 30px/1 var(--font-sans);
+  letter-spacing: var(--tracking-section);
+}
+
+.row i {
+  grid-column: 1 / -1;
+  height: 1px;
+  background: var(--color-ink-muted);
+  transform-origin: 0 50%;
+}
+
+.row[data-marked='true'] i {
+  height: 3px;
+  background: var(--color-ink);
+  border-radius: var(--radius-full);
+}
