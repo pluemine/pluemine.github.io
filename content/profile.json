@@ -1,0 +1,129 @@
+{
+  "name": "Suchut Sapsathien",
+  "headline": "I build digital products, AI\u00a0systems, and minimal experiences.",
+  "role": "Data Science and AI Engineer",
+  "place": "Bangkok, Thailand",
+  "summary": "Silver Medalist in Super AI Engineer Season 4. From product design to AI engineering.",
+  "about": "I trained as a computer engineer, spent years designing products, and now build AI systems.",
+  "bio": [
+    {
+      "from": "chulalongkorn",
+      "text": "I studied Computer Engineering at **Chulalongkorn University**. The courses I enjoyed most were about **optimization** and **automation**: finding ways to make things run faster and cut down on manual work."
+    },
+    {
+      "from": "openthaigpt",
+      "text": "After three years in UX/UI design, I joined **Super AI Engineer Season 4**, won a **silver medal**, and moved into AI. At OpenThaiGPT, I built **Thai-TrOCR**, an open-source model that reads Thai text in images, from training data to final evaluation."
+    },
+    {
+      "from": "siametrics",
+      "text": "At **Siametrics Consulting**, I build AI and data applications end to end: document processing, data pipelines, language-model systems and the evaluation behind them. I also build the interfaces people use."
+    }
+  ],
+  "focus": [
+    {
+      "icon": "brain-circuit",
+      "title": "AI & Data Systems",
+      "items": [
+        "Thai-TrOCR",
+        "Data Engineering",
+        "Model Evaluation",
+        "Fine-tuning",
+        "Agentic Automation"
+      ]
+    },
+    {
+      "icon": "pen-tool",
+      "title": "Product Strategy",
+      "items": [
+        "UX/UI Design",
+        "Interface Design",
+        "Prototyping",
+        "Design Systems",
+        "Modular Systems"
+      ]
+    },
+    {
+      "icon": "chart-line",
+      "title": "Financial Planning",
+      "items": [
+        "Portfolio Optimization",
+        "Tax Planning",
+        "Financial Analysis",
+        "Investment Strategy"
+      ]
+    }
+  ],
+  "stack": [
+    {
+      "icon": "braces",
+      "title": "Languages",
+      "items": ["Python", "TypeScript", "SQL", "Java", "C++"]
+    },
+    {
+      "icon": "panels-top-left",
+      "title": "Frontend",
+      "items": ["React", "Next.js", "Tailwind CSS", "HeroUI"]
+    },
+    {
+      "icon": "database",
+      "title": "Data & AI",
+      "items": ["PyTorch", "Pandas", "Jupyter", "LangChain"]
+    },
+    {
+      "icon": "wrench",
+      "title": "Tools",
+      "items": ["Excel", "Figma", "Canva", "Git"]
+    }
+  ],
+  "facts": [
+    {
+      "value": "40 million",
+      "upTo": true,
+      "text": "training samples, from a pipeline I designed for Thai OCR",
+      "note": "One line for every million",
+      "drawing": {
+        "kind": "lines",
+        "count": 40
+      },
+      "role": "openthaigpt"
+    },
+    {
+      "value": "4.58x",
+      "upTo": true,
+      "text": "faster text generation than a baseline on Python's standard random module",
+      "note": "A million currency values: 7.43 seconds, then 1.62",
+      "drawing": {
+        "kind": "compare",
+        "before": 7.43,
+        "after": 1.62
+      },
+      "role": "openthaigpt"
+    },
+    {
+      "value": "3,000+",
+      "text": "active users on the AIAT MOOC platform I designed",
+      "note": "One dot for every ten people",
+      "drawing": {
+        "kind": "dots",
+        "count": 300
+      },
+      "role": "aiat"
+    }
+  ],
+  "email": "suchut@outlook.com",
+  "resume": "https://drive.google.com/drive/folders/1ZGScBznNfxF8lIQE4h3MLOLLcOHPfo-B",
+  "links": [
+    {
+      "service": "github",
+      "url": "https://github.com/pluemine"
+    },
+    {
+      "service": "huggingface",
+      "url": "https://huggingface.co/suchut"
+    },
+    {
+      "service": "linkedin",
+      "url": "https://www.linkedin.com/in/suchut-sapsathien-b0267a314/"
+    }
+  ]
+}

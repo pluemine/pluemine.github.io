@@ -1,0 +1,68 @@
+[
+  {
+    "id": "super-ai-engineer-silver",
+    "title": "Super AI Engineer (Silver Medal)",
+    "issuer": "AIAT",
+    "date": "2024-10-25",
+    "text": "Bootcamp, Hackathon, Internship and more",
+    "role": "super-ai-engineer"
+  },
+  {
+    "id": "full-stack-bootcamp",
+    "title": "Advanced Full-Stack Web Developer Bootcamp 2024",
+    "issuer": "Gofive",
+    "date": "2024-09-01",
+    "text": "Angular, C#, Microsoft SQL Server and more"
+  },
+  {
+    "id": "solar-power-forecasting",
+    "title": "Solar Power Forecasting",
+    "issuer": "AIAT",
+    "date": "2024-09-01",
+    "text": "Time Series, Solar Power Prediction, Internet of Things and more"
+  },
+  {
+    "id": "quantum-computing",
+    "title": "Quantum Computing 2024",
+    "issuer": "SCQC 2024",
+    "date": "2024-08-04",
+    "text": "Quantum Computing, Qiskit, Mathematics and more"
+  },
+  {
+    "id": "hand-foot-mouth",
+    "title": "Hand-Foot-Mouth Disease Detection",
+    "issuer": "AIAT",
+    "date": "2024-08-04",
+    "text": "Time Series, Seasonal Disease Prediction, Evidence-based Analysis and more",
+    "role": "super-ai-engineer"
+  },
+  {
+    "id": "foundation-ai",
+    "title": "Foundation AI (Theory)",
+    "issuer": "AIAT",
+    "date": "2024-03-10",
+    "text": "Data Science, Machine Learning, Deep Learning and more",
+    "role": "super-ai-engineer"
+  },
+  {
+    "id": "line-incubation",
+    "title": "Incubation Program 2024",
+    "issuer": "LINE",
+    "date": "2024-02-28",
+    "text": "AI for Retail, Business Incubation, Winning Team and more"
+  },
+  {
+    "id": "complete-financial",
+    "title": "The Complete Financial",
+    "issuer": "Udemy",
+    "date": "2024-01-20",
+    "text": "Investment banking, Valuation, Financial statements and more"
+  },
+  {
+    "id": "ux-foundations",
+    "title": "UX Foundations",
+    "issuer": "Skooldio",
+    "date": "2023-03-12",
+    "text": "User Research, Wireframes, Prototypes and more"
+  }
+]

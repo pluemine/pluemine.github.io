@@ -1,0 +1,115 @@
+[
+  {
+    "id": "thai-trocr",
+    "title": "OpenThaiGPT Thai-TrOCR",
+    "track": "open-source",
+    "kind": "model",
+    "date": "2024-09",
+    "star": true,
+    "text": "State-of-the-art Thai OCR model based on TrOCR architecture",
+    "tags": ["PyTorch", "Transformers", "OCR"],
+    "link": "https://huggingface.co/openthaigpt/thai-trocr",
+    "role": "openthaigpt",
+    "drawing": {
+      "kind": "reading",
+      "samples": ["สวัสดี", "ภาษาไทย", "ขอบคุณ"],
+      "say": [
+        "The model sees a picture, cut into small squares.",
+        "It writes what it reads, one piece at a time.",
+        "The picture is now text that can be searched and copied."
+      ]
+    }
+  },
+  {
+    "id": "thai-ocr-evaluation",
+    "title": "OpenThaiGPT Thai-TrOCR EvalSet",
+    "track": "open-source",
+    "kind": "dataset",
+    "date": "2024-09",
+    "text": "Official evaluation dataset for Thai OCR benchmarking",
+    "tags": ["OCR", "Benchmarking"],
+    "link": "https://huggingface.co/datasets/openthaigpt/thai-ocr-evaluation",
+    "role": "openthaigpt"
+  },
+  {
+    "id": "nllb-bible",
+    "title": "NLLB-200 Bible Finetuned",
+    "track": "open-source",
+    "kind": "model",
+    "date": "2024-11",
+    "text": "Distilled NLLB-200 model fine-tuned on English-Thai Bible parallel corpus",
+    "tags": ["NLP", "Translation", "HuggingFace"],
+    "link": "https://huggingface.co/suchut/nllb-200-distilled-bible-en-th"
+  },
+  {
+    "id": "thai-firstname-corpus",
+    "title": "Thai Firstname Corpus",
+    "track": "open-source",
+    "kind": "dataset",
+    "date": "2025-02",
+    "text": "Comprehensive dataset of Thai first names for NLP and data validation",
+    "tags": ["NLP", "Thai"],
+    "link": "https://huggingface.co/datasets/suchut/thai-firstname-corpus"
+  },
+  {
+    "id": "sshell",
+    "title": "SSHell",
+    "track": "personal",
+    "kind": "app",
+    "date": "2026-03",
+    "text": "Native macOS app for managing SSH Config. Provides a safe draft-based workflow, clear pending-change visibility, and one-click global save flow.",
+    "tags": ["SwiftUI", "macOS", "SSH"],
+    "link": "https://github.com/pluemine/sshell"
+  },
+  {
+    "id": "frame-studio",
+    "title": "Frame Studio",
+    "track": "personal",
+    "kind": "app",
+    "date": "2026-09",
+    "text": "Frames for pictures, on the web and from the command line, with Thai and English type.",
+    "tags": ["Web", "CLI", "Live demo"],
+    "link": "https://github.com/pluemine/frame-studio"
+  },
+  {
+    "id": "chest-x-ray",
+    "title": "Chest X-Ray Diagnostic Prototype",
+    "track": "personal",
+    "kind": "app",
+    "date": "2026-03",
+    "text": "Full-stack TB screening prototype using FastAPI and Next.js for chest X-ray inference, probability outputs, and model metadata.",
+    "tags": ["FastAPI", "Next.js", "EfficientNet"],
+    "link": "https://github.com/pluemine/chest-x-ray-diagnostic-prototype"
+  },
+  {
+    "id": "portfolio-tracker",
+    "title": "Portfolio Tracker",
+    "track": "personal",
+    "kind": "spreadsheet",
+    "text": "Financial dashboard that summarizes transactional data into historical monthly analytics.",
+    "tags": ["Google Sheets", "Finance", "Template"],
+    "link": "https://docs.google.com/spreadsheets/d/1fCKTm-GmdA8yU-IGJx4wAqVhzPUVDFTB6rOt7doUdxg/edit?usp=sharing"
+  },
+  {
+    "id": "nerth-ai",
+    "title": "Nerth AI",
+    "track": "part-time",
+    "kind": "design",
+    "date": "2024-04",
+    "text": "No-code platform for automated data analytics and intelligent chatbot integration.",
+    "tags": ["Figma", "AI"],
+    "link": "https://nerth.ai",
+    "role": "aiat"
+  },
+  {
+    "id": "aiat-mooc",
+    "title": "AIAT MOOC",
+    "track": "part-time",
+    "kind": "design",
+    "date": "2024-04",
+    "text": "Large-scale e-learning platform for AI and Machine Learning education in Thailand.",
+    "tags": ["LMS", "Figma", "Education"],
+    "link": "https://mooc.aiat.or.th/",
+    "role": "aiat"
+  }
+]
