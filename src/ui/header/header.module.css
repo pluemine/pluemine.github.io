@@ -1,0 +1,169 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--color-canvas) 92%, transparent);
+  border-bottom: 1px solid var(--color-line);
+  opacity: var(--solid, 0);
+  backdrop-filter: blur(20px);
+}
+
+.bar,
+.menuBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  height: var(--header-height);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-size);
+  font: var(--type-lead);
+  letter-spacing: var(--tracking-lead);
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font: var(--type-ui);
+}
+
+.links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-size);
+  color: var(--color-ink-secondary);
+}
+
+.links a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 var(--space-2);
+  height: 1px;
+  background: currentcolor;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--duration-move) var(--ease);
+}
+
+.links a[aria-current] {
+  color: var(--color-ink);
+}
+
+.links a[aria-current]::after {
+  transform: none;
+}
+
+/* The press area reaches past the edge of the page, so that the icon lines up with it. */
+.links button {
+  margin-right: -13px;
+}
+
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-size);
+  min-height: var(--control-size);
+  margin-right: -11px;
+}
+
+/* The line under the header lights up from the left, and a soft light hangs where the reader is. */
+.read {
+  position: absolute;
+  inset: calc(100% - 1px) 0 auto;
+  height: 22px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: var(--lit, 0);
+}
+
+.read i {
+  --glow-width: 260px;
+
+  position: absolute;
+  inset: 0 calc(var(--glow-width) * -1) 0 0;
+  background: radial-gradient(
+    calc(var(--glow-width) * 0.5) 20px at calc(100% - var(--glow-width)) 0,
+    var(--light-fade)
+  );
+  transform: translateX(calc((var(--read, 0) - 1) * (100% - var(--glow-width))));
+  transition: transform 140ms linear;
+}
+
+.read i::before {
+  content: '';
+  position: absolute;
+  inset: 0 var(--glow-width) auto 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--color-ink) 24%, transparent) 40%,
+    var(--color-ink)
+  );
+}
+
+.menuContent {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100%;
+  padding: 0 var(--page-margin) var(--space-8);
+}
+
+.menuContent ul {
+  align-self: center;
+}
+
+.menuContent li {
+  animation: rise var(--duration-slow) var(--ease) calc(var(--index) * 60ms) backwards;
+}
+
+.menuContent li a {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  font: var(--type-menu);
+  letter-spacing: var(--tracking-section);
+}
+
+@media (width < 1280px) {
+  .links {
+    gap: var(--space-6);
+  }
+}
+
+@media (width < 1024px) {
+  .links {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}
+
+@media (width < 768px) {
+  .menuContent {
+    padding-bottom: var(--space-6);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
