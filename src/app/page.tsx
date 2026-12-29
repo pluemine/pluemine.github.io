@@ -1,6 +1,11 @@
 import { Fragment, type ReactNode } from 'react';
+import { byDate } from '@/content/arrange';
+import { formatMonth } from '@/content/dates';
+import { pictureOf, sizeOfPicture } from '@/content/pictures';
 import { getContent } from '@/content/read';
 import type { Content, Site } from '@/content/schema';
+import { CertificateViewer } from '@/site/certificates/certificate-viewer';
+import { Certificates } from '@/site/certificates/certificates';
 import { SitePage } from '@/site/frame/site-page';
 import { Facts } from '@/site/home/facts';
 import { Hero } from '@/site/home/hero';
@@ -14,21 +19,31 @@ const sections: Record<SectionId, (title: string, content: Content) => ReactNode
     projects.length > 0 && <Projects title={title} projects={projects} />,
   experience: () => null,
   about: () => null,
-  certificates: () => null,
+  certificates: (title, { certificates }) =>
+    certificates.length > 0 && <Certificates title={title} certificates={certificates} />,
   writing: () => null,
   contact: () => null,
 };
 
 export default function Home() {
   const content = getContent();
-  const { site, profile } = content;
+  const { site, profile, certificates } = content;
   return (
     <SitePage>
-      <Hero profile={profile} sections={site.sections} />
-      <Facts facts={profile.facts} />
-      {site.sections.map(({ id, title }) => (
-        <Fragment key={id}>{sections[id](title, content)}</Fragment>
-      ))}
+      <CertificateViewer
+        pictures={byDate(certificates).map(({ id, title, issuer, date, text }) => ({
+          src: pictureOf(id),
+          ...sizeOfPicture(id),
+          title,
+          detail: `${issuer}, ${formatMonth(date)} · ${text}`,
+        }))}
+      >
+        <Hero profile={profile} sections={site.sections} />
+        <Facts facts={profile.facts} />
+        {site.sections.map(({ id, title }) => (
+          <Fragment key={id}>{sections[id](title, content)}</Fragment>
+        ))}
+      </CertificateViewer>
     </SitePage>
   );
 }
