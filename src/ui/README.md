@@ -8,7 +8,7 @@ The colours, the type and the parts that pages are made of. Nothing here knows t
 
 ## Using it
 
-It needs Next.js and React. In the root layout:
+It needs Next.js, React and `lucide`. In the root layout:
 
 ```tsx
 import { fontVariables } from '@/ui/fonts';
