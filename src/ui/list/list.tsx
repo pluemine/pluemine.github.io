@@ -10,11 +10,14 @@ import styles from './list.module.css';
 /** Rows under one another. With `labels`, the first column names the group a row starts. */
 export function List({
   labels = false,
+  isNarrow = false,
   isInset = false,
   isUnderLine = false,
   children,
 }: {
   labels?: boolean;
+  /** In a column of text: a short label, and no room for a detail. */
+  isNarrow?: boolean;
   /** Inside something that already draws the line at the end. */
   isInset?: boolean;
   /** Under something that already draws the line at the start. */
@@ -26,6 +29,7 @@ export function List({
       className={classNames(
         styles.list,
         !labels && styles.plain,
+        isNarrow && styles.narrow,
         isInset && styles.inset,
         (isInset || isUnderLine) && styles.underLine,
       )}

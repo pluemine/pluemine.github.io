@@ -9,7 +9,7 @@ The colours, the type and the parts that pages are made of. Nothing here knows t
 
 ## Using it
 
-It needs Next.js, React and `lucide`. In the root layout:
+It needs Next.js, React and `lucide`, and `Prose` needs `react-markdown` and `remark-gfm`. In the root layout:
 
 ```tsx
 import { fontVariables } from '@/ui/fonts';
@@ -40,3 +40,27 @@ A group plays once, when it comes into view:
   <p {...enter('fade', 120)}>This follows after 120 milliseconds.</p>
 </div>
 ```
+
+## Answering the pointer
+
+`PointerEffects` listens once for the whole page. An element asks for an effect with a marker:
+
+| Marker         | What happens                                                    |
+| -------------- | --------------------------------------------------------------- |
+| `data-row`     | A light follows the pointer under the row                       |
+| `data-tile`    | A light follows the pointer over the part marked `data-lean`    |
+| `data-answers` | The icons inside are drawn again when the pointer comes over it |
+
+`Entry`, `ExpandableEntry` and `Tile` set these by themselves.
+
+## Long texts
+
+`Prose` shows Markdown. A code block in a language named in `drawings` is drawn and not shown as code:
+
+```tsx
+<Prose drawings={{ chart: ({ source, title }) => <Chart source={source} title={title} /> }}>
+  {text}
+</Prose>
+```
+
+`Travels` moves a title from its place on one page to its place on the next. Both pages give it the same name.

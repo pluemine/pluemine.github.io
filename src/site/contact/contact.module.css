@@ -1,0 +1,17 @@
+/* The space around the address makes it easier to press, and its place stays the same. */
+.email {
+  display: inline-block;
+  max-width: 100%;
+  padding-block: var(--space-2);
+  margin-block: calc(var(--space-2) * -1) calc(var(--space-12) - var(--space-2));
+  font: var(--type-display);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-display);
+}
+
+@media (width < 768px) {
+  .email {
+    font: var(--type-notice);
+    line-height: 1.1;
+  }
+}

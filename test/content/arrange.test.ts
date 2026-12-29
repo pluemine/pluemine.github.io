@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { bioSteps, byDate, groupProjects, groupRoles } from '@/content/arrange';
-import type { Content, Project, Role } from '@/content/schema';
+import { bioSteps, byDate, groupProjects, groupRoles, postAfter } from '@/content/arrange';
+import type { Content, Post, Project, Role } from '@/content/schema';
 
 const project = (id: string, more: Partial<Project> = {}): Project => ({
   id,
@@ -90,4 +90,23 @@ test('the biography runs through time only when every step names a school or a r
     ['Between', undefined],
     ['Study', 'School'],
   ]);
+});
+
+test('posts: the next one is older, and the oldest leads back to the newest', () => {
+  const post = (id: string, date: string): Post => ({
+    id,
+    date,
+    title: id,
+    summary: 'Summary',
+    tags: [],
+    body: 'Text',
+  });
+  const posts = [
+    post('old', '2024-01-10'),
+    post('new', '2024-10-05'),
+    post('middle', '2024-03-01'),
+  ];
+  expect(postAfter(posts, 'new')?.id).toBe('middle');
+  expect(postAfter(posts, 'old')?.id).toBe('new');
+  expect(postAfter(posts.slice(0, 1), 'old')).toBeUndefined();
 });

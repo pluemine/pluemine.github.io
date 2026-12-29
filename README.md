@@ -36,7 +36,7 @@ Everything a visitor reads is in `content/`: lists of short facts as JSON, and p
 | `experience.json`   | Roles                                                      |
 | `education.json`    | Schools                                                    |
 | `certificates.json` | Certificates, each with a picture `certificates/<id>.webp` |
-| `posts/<id>.md`     | One post each                                              |
+| `posts/<id>.md`     | One post each, at the address `/blog/<id>`                 |
 
 - A date is written as `2026-03` for projects, roles and schools, and as `2026-03-15` for certificates and posts.
 - A current role has no `end`. A project may leave out `date`.

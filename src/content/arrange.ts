@@ -1,4 +1,11 @@
-import { projectTracks, type Content, type Project, type ProjectTrack, type Role } from './schema';
+import {
+  projectTracks,
+  type Content,
+  type Post,
+  type Project,
+  type ProjectTrack,
+  type Role,
+} from './schema';
 
 /** Sorts by a date written as `2026-03` or `2026-03-15`, newest first. Entries without one come last. */
 const newestFirst =
@@ -9,6 +16,13 @@ const newestFirst =
 /** Certificates and posts: newest first. Entries of the same day keep the order they were typed in. */
 export const byDate = <Item extends { date: string }>(items: readonly Item[]): Item[] =>
   items.toSorted(newestFirst((item) => item.date));
+
+/** The post to read after another one. The oldest leads back to the newest. */
+export function postAfter(posts: readonly Post[], id: string): Post | undefined {
+  const sorted = byDate(posts);
+  const next = sorted[(sorted.findIndex((post) => post.id === id) + 1) % sorted.length];
+  return next?.id === id ? undefined : next;
+}
 
 export interface ProjectGroup {
   track: ProjectTrack;
