@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { fontVariables } from '@/ui/fonts';
 import { HeadScript } from '@/ui/head-script';
+import { RouteFocus } from '@/ui/navigation/route-focus';
 import { Reveals } from '@/ui/reveal/reveals';
 import '@/ui/styles/index.css';
 
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         {children}
         <Reveals />
+        <RouteFocus />
       </body>
     </html>
   );
