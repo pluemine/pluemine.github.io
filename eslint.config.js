@@ -25,6 +25,13 @@ export default defineConfig(
     },
   },
   {
+    // The interface parts can be used by another site, so they know nothing about this one.
+    files: ['src/ui/**'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: ['@/*', '../../*'] }],
+    },
+  },
+  {
     // Plain config files have no types to check.
     files: ['**/*.js'],
     extends: [tseslint.configs.disableTypeChecked],

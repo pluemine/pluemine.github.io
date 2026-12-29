@@ -1,0 +1,142 @@
+/*
+ * The values the design is made of. A component takes its colours, type and spaces from here. Raw
+ * values in a component belong to its own shape or its own movement.
+ *
+ * The layout changes at 1440, 1280, 1024 and 768 pixels. Values that change with the screen change
+ * here, so most components need no rule for it.
+ */
+:root {
+  /* Colour, light first. Follows the device unless `data-theme` on the page says otherwise. */
+  color-scheme: light dark;
+
+  --color-canvas: light-dark(#f7f7f6, #0a0a0b);
+  --color-canvas-raised: light-dark(#efefed, #131315);
+  --color-ink: light-dark(#131314, #f3f3f1);
+  --color-ink-secondary: light-dark(#4a4a4d, #b4b4b6);
+  --color-ink-muted: light-dark(#6a6a6e, #8e8e93);
+  --color-line: light-dark(#e0e0dd, #232326);
+  --color-line-strong: light-dark(#b9b9b6, #48484d);
+
+  /* The two colours of the light. Everything that glows is made of these. */
+  --color-light-cool: light-dark(#e0e6f5, #1d2742);
+  --color-light-warm: light-dark(#f7ebe3, #33221e);
+  --light-fade:
+    var(--color-light-cool), color-mix(in oklab, var(--color-light-cool) 38%, transparent) 46%,
+    transparent;
+
+  /* Type. Each style is a whole `font` value, with the letter spacing that belongs to it. */
+  --font-sans: var(--font-latin), var(--font-thai), sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+
+  --type-hero: 300 106px/1.04 var(--font-sans);
+  --tracking-hero: -0.045em;
+  --type-display: 300 60px/1 var(--font-sans);
+  --tracking-display: -0.045em;
+  --type-notice: 300 76px/1.08 var(--font-sans);
+  --type-statement: 300 44px/1.2 var(--font-sans);
+  --tracking-statement: -0.035em;
+  --type-headline: 300 44px/1.14 var(--font-sans);
+  --tracking-headline: -0.04em;
+  --type-section: 300 32px/1.2 var(--font-sans);
+  --tracking-section: -0.03em;
+  --type-title: 400 22px/1.3 var(--font-sans);
+  --tracking-title: -0.02em;
+  --type-lead: 400 20px/1.4 var(--font-sans);
+  --tracking-lead: -0.01em;
+  --type-body: 400 17px/1.6 var(--font-sans);
+  --type-ui: 400 16px/1.4 var(--font-sans);
+  --type-caption: 400 14px/1.5 var(--font-sans);
+  --weight-strong: 500;
+
+  /* Space, in steps of 4 pixels. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* What the steps are used for. */
+  --page-width: 1440px;
+  --page-margin: var(--space-16);
+  --gutter: var(--space-6);
+  --section-space: var(--space-20);
+  --row-space: var(--space-6);
+  --tile-space: var(--space-12);
+  --header-height: 64px;
+  --control-size: 44px;
+  --control-size-large: 48px;
+
+  /*
+   * The page has twelve columns. A section title takes three and its content nine, and these are
+   * shares of those nine: two for a label, three for a detail. Rows, tiles and paragraphs use the
+   * same shares, so their edges fall on the same lines.
+   */
+  --column-title: calc(25% - var(--gutter) * 0.75);
+  --column-label: calc(22.2222% - var(--gutter) * 0.7778);
+  --column-detail: calc(33.3333% - var(--gutter) * 0.6667);
+  --column-mark: 24px;
+
+  --radius-medium: 8px;
+  --radius-picture: 12px;
+  --radius-large: 20px;
+  --radius-full: 999px;
+
+  --duration-press: 80ms;
+  --duration-fast: 180ms;
+  --duration-move: 500ms;
+  --duration-slow: 1100ms;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-both: cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@media (width < 1440px) {
+  :root {
+    --type-hero: 300 92px/1.04 var(--font-sans);
+    --page-margin: var(--space-12);
+  }
+}
+
+@media (width < 1280px) {
+  :root {
+    --type-hero: 300 76px/1.04 var(--font-sans);
+  }
+}
+
+@media (width < 1024px) {
+  :root {
+    --type-hero: 300 clamp(30px, 9.5vw, 72px) / 1.14 var(--font-sans);
+    --tracking-hero: -0.04em;
+    --type-statement: 300 32px/1.2 var(--font-sans);
+    --page-margin: var(--space-8);
+    --section-space: var(--space-16);
+  }
+}
+
+@media (width < 768px) {
+  :root {
+    --type-notice: 300 clamp(28px, 8.7vw, 34px) / 1.08 var(--font-sans);
+    --type-statement: 300 28px/1.2 var(--font-sans);
+    --type-headline: 300 32px/1.14 var(--font-sans);
+    --type-section: 300 28px/1.2 var(--font-sans);
+    --page-margin: var(--space-5);
+    --gutter: var(--space-4);
+    --section-space: var(--space-12);
+    --row-space: var(--space-5);
+    --tile-space: var(--space-8);
+    --header-height: 60px;
+    --column-mark: 20px;
+  }
+}
