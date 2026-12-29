@@ -1,0 +1,98 @@
+/*
+ * How things arrive. A group is marked `data-reveal`, and each part of it that moves says how with
+ * `data-enter`. `Reveals` plays a group once, when it comes into view. Without JavaScript, or when
+ * the visitor asks for less motion, `data-motion` is missing and everything is simply there.
+ */
+[data-motion] [data-reveal=''] :is([data-enter='rise'], [data-enter='fade']) {
+  opacity: 0;
+}
+
+[data-motion] [data-reveal=''] [data-enter='word'] {
+  transform: translateY(125%);
+}
+
+[data-motion] [data-reveal=''] [data-enter='line'] {
+  transform: scaleX(0);
+}
+
+[data-motion] [data-reveal=''] [data-enter='column'] {
+  transform: scaleY(0);
+}
+
+[data-motion] [data-reveal=''] [data-enter='draw'] * {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+[data-reveal='playing'] :is([data-enter], [data-enter='draw'] *) {
+  animation: var(--duration-slow) var(--ease) calc(var(--delay, 0ms) + var(--group-delay, 0ms))
+    backwards;
+}
+
+[data-reveal='playing'] [data-enter='rise'] {
+  animation-name: rise;
+}
+
+[data-reveal='playing'] [data-enter='fade'] {
+  animation-name: fade;
+  animation-duration: var(--duration-move);
+  animation-timing-function: linear;
+}
+
+[data-reveal='playing'] [data-enter='word'] {
+  animation-name: word;
+}
+
+[data-reveal='playing'] [data-enter='line'] {
+  animation-name: line;
+}
+
+[data-reveal='playing'] [data-enter='column'] {
+  animation-name: column;
+}
+
+[data-reveal='playing'] [data-enter='draw'] * {
+  stroke-dasharray: 1;
+  animation-name: draw;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes word {
+  from {
+    transform: translateY(125%);
+  }
+}
+
+@keyframes line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes column {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}

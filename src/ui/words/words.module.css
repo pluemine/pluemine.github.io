@@ -1,0 +1,8 @@
+.mask {
+  display: inline-block;
+  clip-path: inset(-0.12em -0.12em -0.24em);
+}
+
+.word {
+  display: inline-block;
+}

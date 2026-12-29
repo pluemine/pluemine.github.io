@@ -1,0 +1,88 @@
+.light {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 110svh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.light::before,
+.light::after {
+  content: '';
+  position: absolute;
+  background: radial-gradient(
+    closest-side,
+    var(--glow),
+    color-mix(in oklab, var(--glow) 74%, transparent) 26%,
+    color-mix(in oklab, var(--glow) 36%, transparent) 52%,
+    color-mix(in oklab, var(--glow) 10%, transparent) 78%,
+    transparent
+  );
+  animation: drift 24s ease-in-out infinite alternate;
+}
+
+.light::before {
+  --glow: var(--color-light-cool);
+
+  top: -48%;
+  right: -26%;
+  width: 86%;
+  height: 120%;
+}
+
+.light::after {
+  --glow: var(--color-light-warm);
+
+  top: 12%;
+  right: -34%;
+  width: 64%;
+  height: 86%;
+  animation-duration: 30s;
+  animation-direction: alternate-reverse;
+}
+
+.light[data-resting='true']::before,
+.light[data-resting='true']::after {
+  animation-play-state: paused;
+}
+
+@media (width < 1024px) {
+  .light::before {
+    top: -30%;
+    width: 130%;
+    height: 80%;
+  }
+
+  .light::after {
+    width: 100%;
+    height: 60%;
+  }
+}
+
+.bottom {
+  inset: auto 0 0;
+  height: 900px;
+}
+
+.bottom::before {
+  top: 14%;
+  right: auto;
+  left: -30%;
+}
+
+.bottom::after {
+  top: 48%;
+  right: auto;
+  left: 18%;
+}
+
+@keyframes drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(-7%, 6%) scale(1.08);
+  }
+}

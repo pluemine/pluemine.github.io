@@ -1,0 +1,24 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: clip;
+}
+
+.main {
+  flex: 1;
+  outline: none;
+}
+
+.skip {
+  position: absolute;
+  top: -80px;
+  left: var(--space-5);
+  z-index: 9;
+}
+
+.skip:focus {
+  top: var(--space-5);
+}
