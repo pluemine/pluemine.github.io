@@ -1,0 +1,109 @@
+.details {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.points {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.points li {
+  max-width: 68ch;
+}
+
+.lines {
+  display: grid;
+  gap: var(--space-3);
+  color: var(--color-ink-secondary);
+}
+
+/* A point with a name: the name on the left, and what was done on the right. */
+.titled {
+  gap: var(--space-8);
+}
+
+.titled li {
+  max-width: none;
+}
+
+.titled li > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  gap: var(--space-1) var(--gutter);
+}
+
+.titled .lines {
+  grid-column: 2;
+}
+
+.titled strong {
+  text-wrap: balance;
+}
+
+.points .marked {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 0 var(--space-3);
+  align-items: start;
+}
+
+.icon {
+  padding-top: 2px;
+  color: var(--color-ink-muted);
+}
+
+[data-open='true'] .icon svg * {
+  stroke-dasharray: 1;
+  animation: draw var(--duration-slow) var(--ease) 160ms backwards;
+}
+
+.tools {
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+  align-items: center;
+}
+
+.links a {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--control-size);
+}
+
+@media (hover: hover) {
+  .links a:hover > span {
+    color: var(--color-ink);
+  }
+}
+
+@media (width < 768px) {
+  .titled li > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .titled .lines {
+    grid-column: 1;
+  }
+
+  .links {
+    display: grid;
+    justify-items: start;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}

@@ -1,0 +1,28 @@
+/* The clock is drawn when the years are touched, and goes the same way when they are left. */
+.clock circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transform: rotate(-90deg);
+  transform-origin: 12px 12px;
+  transition: stroke-dashoffset var(--duration-move) var(--ease);
+}
+
+.hand,
+.marks {
+  transform-origin: 12px 12px;
+  opacity: 0;
+  transition: opacity var(--duration-fast);
+}
+
+.clock[data-shown='true'] circle {
+  stroke-dashoffset: 0;
+}
+
+.clock[data-shown='true'] .hand {
+  opacity: 1;
+}
+
+.clock[data-shown='true'] .marks {
+  opacity: 0.5;
+  transition-delay: 160ms;
+}

@@ -6,6 +6,7 @@ import { getContent } from '@/content/read';
 import type { Content, Site } from '@/content/schema';
 import { CertificateViewer } from '@/site/certificates/certificate-viewer';
 import { Certificates } from '@/site/certificates/certificates';
+import { Experience } from '@/site/experience/experience';
 import { SitePage } from '@/site/frame/site-page';
 import { Facts } from '@/site/home/facts';
 import { Hero } from '@/site/home/hero';
@@ -18,7 +19,8 @@ type SectionId = Site['sections'][number]['id'];
 const sections: Record<SectionId, (title: string, content: Content) => ReactNode> = {
   projects: (title, { projects }) =>
     projects.length > 0 && <Projects title={title} projects={projects} />,
-  experience: () => null,
+  experience: (title, content) =>
+    content.experience.length > 0 && <Experience title={title} content={content} />,
   about: () => null,
   certificates: (title, { certificates }) =>
     certificates.length > 0 && <Certificates title={title} certificates={certificates} />,

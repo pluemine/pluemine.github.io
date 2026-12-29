@@ -1,0 +1,48 @@
+.bar {
+  position: relative;
+  display: block;
+  height: 3px;
+  margin-top: var(--space-3);
+}
+
+.bar::before {
+  content: '';
+  position: absolute;
+  inset: 1px 0 auto;
+  height: 1px;
+  background: var(--color-line);
+}
+
+.bar i {
+  position: absolute;
+  top: 0;
+  height: 3px;
+  background: var(--color-ink);
+  border-radius: var(--radius-full);
+  transform-origin: 0 50%;
+  transition: scale var(--duration-move) var(--ease);
+}
+
+/* The timeline sets both of these on the rows below it. */
+.bar::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: var(--marked-month, 0);
+  width: 1px;
+  height: 11px;
+  background: var(--color-ink);
+  opacity: var(--marked-month-opacity, 0);
+  transition: opacity var(--duration-fast);
+}
+
+[data-lit='true'] .bar i {
+  scale: 1 2;
+}
+
+/* On a phone the years stand right above, and are the scale. */
+@media (width < 768px) {
+  .bar::before {
+    display: none;
+  }
+}
