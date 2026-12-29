@@ -3,6 +3,7 @@ title: 'The Art of Code Optimization: Engineering 4.58x Faster Data Pipelines'
 date: 2024-10-01
 summary: 'A deep dive into how I optimized synthetic data generation for Thai TrOCR, achieving massive performance gains through algorithmic refinement.'
 tags: ['Performance', 'Python', 'Data Engineering']
+formerIds: ['3-random-data-generation']
 role: openthaigpt
 ---
 
