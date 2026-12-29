@@ -1,0 +1,5 @@
+saveExact: true
+engineStrict: true
+# New versions wait 7 days before they can be installed. A security fix that is newer goes in
+# minimumReleaseAgeExclude until it is old enough.
+minimumReleaseAge: 10080
