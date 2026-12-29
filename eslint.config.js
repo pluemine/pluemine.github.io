@@ -21,6 +21,8 @@ export default defineConfig(
     rules: {
       '@typescript-eslint/consistent-type-imports': 'error',
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
+      // A site of plain files has no server that could resize pictures.
+      '@next/next/no-img-element': 'off',
       'no-console': ['error', { allow: ['warn', 'error'] }],
     },
   },

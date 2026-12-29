@@ -1,0 +1,14 @@
+.title {
+  position: relative;
+  padding-top: var(--row-space);
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+}
+
+.title i {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: 0 50%;
+}

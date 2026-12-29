@@ -1,0 +1,68 @@
+/* A section stops with its title 24px below the header, whatever its own space is. */
+.section {
+  padding-block: var(--section-space);
+  scroll-margin-top: calc(var(--space-6) - var(--section-space));
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: var(--column-title) minmax(0, 1fr);
+  gap: var(--space-8) var(--gutter);
+  align-items: start;
+}
+
+.title {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-6));
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.title h2 {
+  font: var(--type-section);
+  letter-spacing: var(--tracking-section);
+}
+
+.title[data-beside='row'] {
+  margin-top: var(--space-4);
+}
+
+.title[data-beside='tile'] {
+  margin-top: calc(var(--space-2) * -1);
+}
+
+.title[data-beside='statement'] {
+  margin-top: var(--space-3);
+}
+
+.title[data-beside='address'] {
+  margin-top: var(--space-6);
+}
+
+.aside {
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+}
+
+.content {
+  min-width: 0;
+}
+
+/* There is no room for a column of titles. They stand above their content. */
+@media (width < 1280px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .columns .title {
+    position: static;
+    margin-top: 0;
+  }
+}
+
+@media (width < 768px) {
+  .columns {
+    gap: var(--space-6);
+  }
+}

@@ -1,0 +1,8 @@
+.mark {
+  display: inline-flex;
+  color: var(--color-ink-muted);
+  transition:
+    color var(--duration-fast),
+    transform var(--duration-move) var(--ease),
+    scale var(--duration-move) var(--ease);
+}

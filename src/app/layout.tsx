@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { fontVariables } from '@/ui/fonts';
 import { HeadScript } from '@/ui/head-script';
 import { RouteFocus } from '@/ui/navigation/route-focus';
+import { PointerEffects } from '@/ui/pointer/pointer-effects';
 import { Reveals } from '@/ui/reveal/reveals';
 import '@/ui/styles/index.css';
 
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {children}
         <Reveals />
         <RouteFocus />
+        <PointerEffects />
       </body>
     </html>
   );

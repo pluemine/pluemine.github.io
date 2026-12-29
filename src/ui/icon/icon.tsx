@@ -8,6 +8,10 @@ interface IconProps {
   size?: number | undefined;
   className?: string | undefined;
   style?: CSSProperties | undefined;
+  /** How the icon arrives. */
+  'data-enter'?: string;
+  /** Where an arrow points, so that it can leave that way. */
+  'data-leads'?: string;
 }
 
 /**
