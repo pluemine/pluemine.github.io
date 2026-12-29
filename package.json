@@ -34,6 +34,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@fontsource/hanken-grotesk": "5.3.1",
     "@next/eslint-plugin-next": "16.5.3",
     "@types/hast": "3.0.5",
     "@types/mdast": "4.0.4",

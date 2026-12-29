@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { postAfter } from '@/content/arrange';
 import { getContent } from '@/content/read';
 import { SitePage } from '@/site/frame/site-page';
+import { socialPicture } from '@/site/social-picture';
 import { PostPage } from '@/site/post/post-page';
 import { hrefOfPost } from '@/site/writing/posts';
 
@@ -31,6 +32,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       description: summary,
       url: hrefOfPost(id),
       publishedTime: date,
+      siteName: getContent().profile.name,
+      images: socialPicture,
     },
   };
 }
