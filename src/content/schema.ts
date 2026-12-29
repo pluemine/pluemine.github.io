@@ -169,6 +169,8 @@ const post = z.strictObject({
   summary: text,
   tags: z.array(text).max(4).default([]),
   role: id.optional(),
+  /** Addresses it had before. Each one leads on to the post. */
+  formerIds: z.array(id).default([]),
   body: text,
 });
 
@@ -186,6 +188,23 @@ const uniqueIds = (items: { id: string }[], context: z.RefinementCtx) => {
   });
 };
 
+/** An address belongs to one post, also when it is a former one. */
+const uniqueAddresses = (posts: z.infer<typeof post>[], context: z.RefinementCtx) => {
+  const seen = new Set(posts.map((item) => item.id));
+  posts.forEach(({ formerIds }, index) => {
+    for (const former of formerIds) {
+      if (seen.has(former)) {
+        context.addIssue({
+          code: 'custom',
+          path: [index, 'formerIds'],
+          message: `"${former}" is already the address of a post`,
+        });
+      }
+      seen.add(former);
+    }
+  });
+};
+
 export const contentSchema = z
   .strictObject({
     site,
@@ -194,7 +213,7 @@ export const contentSchema = z
     experience: z.array(role).superRefine(uniqueIds),
     certificates: z.array(certificate).superRefine(uniqueIds),
     education: z.array(school).superRefine(uniqueIds),
-    posts: z.array(post).superRefine(uniqueIds),
+    posts: z.array(post).superRefine(uniqueIds).superRefine(uniqueAddresses),
   })
   .superRefine((all, context) => {
     const roles = new Set(all.experience.map((item) => item.id));

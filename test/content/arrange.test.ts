@@ -99,6 +99,7 @@ test('posts: the next one is older, and the oldest leads back to the newest', ()
     title: id,
     summary: 'Summary',
     tags: [],
+    formerIds: [],
     body: 'Text',
   });
   const posts = [

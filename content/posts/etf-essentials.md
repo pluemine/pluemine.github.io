@@ -3,6 +3,7 @@ title: 'ETF Essentials: Navigating the Core of Modern Investing'
 date: 2024-01-18
 summary: 'A comprehensive guide to Exchange-Traded Funds (ETFs), exploring major indices, top issuers, and strategic asset allocation.'
 tags: ['Finance', 'ETF', 'Investment']
+formerIds: ['1-etf-essentials']
 ---
 
 ## Understanding ETFs

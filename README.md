@@ -67,6 +67,8 @@ Before | 7.43s | 132 MB | 1x
 
 A `compare` block is drawn as lines of the right length. Each row is `label | number | notes | result`, where only the label and the number are needed. The last part is always the result. `*` marks the row to notice.
 
+An address that a post had before goes in `formerIds`, such as `formerIds: ['old-name']`, and redirects to the post.
+
 The cover of a post comes from its text: its first image, its first `compare` block, the short codes in its tables, or else its outline.
 
 ## Making a change
@@ -74,6 +76,10 @@ The cover of a post comes from its text: its first image, its first `compare` bl
 - `main` changes through pull requests, and every pull request has to pass `pnpm check`.
 - Branches are named `type/short-name`, such as `feat/post-page`.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org), one per logical step. Pull requests are merged with a merge commit, so each step stays in the history.
+
+## Publishing
+
+A change on `main` is checked, built and published to GitHub Pages by [`deploy.yml`](.github/workflows/deploy.yml). It can also be started by hand from the Actions tab.
 
 ## License
 

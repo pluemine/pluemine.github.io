@@ -79,3 +79,9 @@ test('a post needs a header', () => {
   writeFileSync(join(directory, 'posts/plain.md'), 'Only text.\n');
   expect(() => readContent(directory)).toThrow('posts/plain.md: must start with a header');
 });
+
+test('an address belongs to one post', () => {
+  replaceIn('posts/etf-essentials.md', /^date: /m, "formerIds: ['spdr-sector-etfs']\ndate: ");
+  replaceIn('posts/etf-essentials.md', /^formerIds: \['1-.*\n/m, '');
+  expect(() => readContent(directory)).toThrow('is already the address of a post');
+});

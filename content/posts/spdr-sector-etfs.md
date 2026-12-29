@@ -3,6 +3,7 @@ title: 'Sector-Specific Investing: Navigating the S&P Select Sector SPDRs'
 date: 2024-01-18
 summary: 'A deep dive into the Select Sector SPDR ETFs, providing a granular way to invest in the 11 key sectors of the S&P 500.'
 tags: ['Finance', 'ETF', 'S&P 500']
+formerIds: ['2-spdr-sector-etfs']
 ---
 
 ## Precision through Sectors
