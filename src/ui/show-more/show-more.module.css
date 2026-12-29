@@ -1,0 +1,17 @@
+.cut [data-extra] {
+  display: none;
+}
+
+.button {
+  margin-top: var(--tile-space);
+}
+
+@media (scripting: none) {
+  .cut [data-extra] {
+    display: revert-layer;
+  }
+
+  .button {
+    display: none;
+  }
+}

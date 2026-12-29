@@ -1,0 +1,111 @@
+.tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--column-label) minmax(0, 1fr);
+  gap: 0 var(--gutter);
+  align-items: stretch;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: 0 50%;
+}
+
+.list {
+  position: sticky;
+  top: var(--header-height);
+  display: grid;
+  justify-items: start;
+  padding-block: calc(var(--row-space) - 7px) var(--space-4);
+}
+
+.list button {
+  display: inline-flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: var(--control-size);
+  font: var(--type-ui);
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+.list button[aria-selected='true'] {
+  color: var(--color-ink);
+}
+
+.title {
+  position: relative;
+}
+
+.title::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -5px;
+  height: 1px;
+  background: currentcolor;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--duration-move) var(--ease);
+}
+
+[aria-selected='true'] > .title::after {
+  transform: none;
+}
+
+.count {
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+}
+
+/* Seven of the nine columns are left, and a detail still takes three. */
+.panels {
+  --column-detail: calc(42.8571% - var(--gutter) * 0.5714);
+
+  min-width: 0;
+  overflow: clip;
+  overflow-clip-margin: 12px;
+}
+
+@media (scripting: none) {
+  .panels > [hidden] {
+    display: block;
+  }
+}
+
+@media (width < 1280px) {
+  .list button {
+    gap: var(--space-2);
+  }
+}
+
+@media (width < 1024px) {
+  .tabs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rule {
+    display: none;
+  }
+
+  .list {
+    position: static;
+    display: flex;
+    gap: var(--space-6);
+    padding: 0 0 var(--space-3);
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .list svg {
+    display: none;
+  }
+
+  .panels {
+    --column-detail: calc(33.3333% - var(--gutter) * 0.6667);
+  }
+}
