@@ -133,7 +133,7 @@ const fact = z.strictObject({
   note: text,
   drawing: z.discriminatedUnion('kind', [
     z.strictObject({ kind: z.literal('lines'), count: z.int().min(2).max(60) }),
-    z.strictObject({ kind: z.literal('dots'), count: z.int().min(10).max(400) }),
+    z.strictObject({ kind: z.literal('dots'), count: z.int().min(10).max(300) }),
     z.strictObject({
       kind: z.literal('compare'),
       before: z.number().positive(),
