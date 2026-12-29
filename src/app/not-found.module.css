@@ -1,0 +1,18 @@
+.notice {
+  display: grid;
+  gap: var(--space-6);
+  align-content: center;
+  justify-items: start;
+  min-height: calc(100svh - var(--header-height));
+  padding-block: var(--space-12);
+}
+
+.notice h1 {
+  max-width: 12em;
+  font: var(--type-notice);
+  letter-spacing: -0.045em;
+}
+
+.notice p {
+  color: var(--color-ink-secondary);
+}
