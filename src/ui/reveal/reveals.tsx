@@ -36,16 +36,21 @@ function watch(groups: Iterable<HTMLElement>) {
 const groupsIn = (root: ParentNode, selector: string) =>
   root.querySelectorAll<HTMLElement>(selector);
 
-/** Lets the groups inside an element arrive again, one after another. */
-export function replay(root: ParentNode, step = 45) {
+/** Lets groups arrive again, one after another. */
+export function replay(groups: Iterable<HTMLElement>) {
   if (!mayMove()) return;
-  const groups = groupsIn(root, '[data-reveal]');
-  groups.forEach((group, index) => {
+  const step = 45;
+  const all = [...groups];
+  all.forEach((group, index) => {
     group.style.setProperty('--group-delay', `${Math.min(index, 8) * step}ms`);
     group.dataset.reveal = '';
   });
-  watch(groups);
+  watch(all);
 }
+
+export const replayIn = (root: ParentNode) => {
+  replay(groupsIn(root, '[data-reveal]'));
+};
 
 /** Plays the groups of every page once. A page that was seen before is simply there. */
 export function Reveals() {

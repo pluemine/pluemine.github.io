@@ -14,6 +14,7 @@ It needs Next.js, React and `lucide`. In the root layout:
 ```tsx
 import { fontVariables } from '@/ui/fonts';
 import { HeadScript } from '@/ui/head-script';
+import { PointerEffects } from '@/ui/pointer/pointer-effects';
 import { Reveals } from '@/ui/reveal/reveals';
 import '@/ui/styles/index.css';
 
@@ -23,6 +24,7 @@ import '@/ui/styles/index.css';
   </head>
   <body>
     {children}
+    <PointerEffects />
     <Reveals />
   </body>
 </html>;

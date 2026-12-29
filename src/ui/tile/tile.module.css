@@ -1,0 +1,90 @@
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--tile-space) var(--gutter);
+}
+
+.tile {
+  min-width: 0;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.cover {
+  grid-column: 1 / -1;
+  transition: scale var(--duration-move) var(--ease);
+}
+
+.card:active .cover {
+  scale: 0.985;
+  transition-duration: var(--duration-press);
+}
+
+.text {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.text h3 {
+  font-weight: var(--weight-strong);
+  line-height: 1.4;
+  letter-spacing: var(--tracking-lead);
+  text-wrap: balance;
+}
+
+.quiet {
+  color: var(--color-ink-secondary);
+}
+
+.detail {
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+}
+
+.text:has(.quiet) {
+  gap: var(--space-2);
+}
+
+.mark {
+  margin-top: var(--space-1);
+  color: var(--color-ink-secondary);
+}
+
+@media (hover: hover) {
+  .card:hover .mark {
+    color: var(--color-ink);
+  }
+}
+
+@media (width < 768px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    gap: var(--space-3) var(--space-2);
+  }
+
+  .tiles[data-on-phone='2'] h3 {
+    font-size: 16px;
+  }
+
+  .tiles[data-on-phone='2'] .mark {
+    display: none;
+  }
+
+  .tiles[data-on-phone='1'] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+
+  .tiles[data-on-phone='1'] h3 {
+    font: var(--type-title);
+    letter-spacing: var(--tracking-title);
+  }
+}

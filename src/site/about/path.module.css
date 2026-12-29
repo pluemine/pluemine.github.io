@@ -1,0 +1,118 @@
+.path {
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  gap: var(--space-12) var(--gutter);
+  margin-block: var(--space-16) var(--space-20);
+  color: var(--color-ink-secondary);
+}
+
+.path li {
+  position: relative;
+}
+
+.path .dated {
+  padding-top: var(--space-8);
+}
+
+.path li > div {
+  display: grid;
+  gap: var(--space-1);
+  max-width: 68ch;
+  padding-right: var(--space-6);
+}
+
+.path h3 {
+  font: var(--type-title);
+  letter-spacing: var(--tracking-title);
+  color: var(--color-ink);
+}
+
+.place {
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+}
+
+.path p {
+  margin-top: var(--space-4);
+}
+
+.path strong {
+  color: var(--color-ink);
+}
+
+.line {
+  position: absolute;
+  inset: 4px calc(var(--gutter) * -1) auto 0;
+  height: 1px;
+  background: var(--color-line-strong);
+  transform-origin: 0 50%;
+}
+
+.path :is(.last, :last-child) > .line {
+  right: 0;
+}
+
+.goesOn .line {
+  background: linear-gradient(90deg, var(--color-ink), transparent);
+}
+
+.point {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  background: var(--color-ink-muted);
+  border-radius: var(--radius-full);
+}
+
+.goesOn .point {
+  background: var(--color-ink);
+  box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-ink) 14%, transparent);
+}
+
+/* The path turns and runs down the page. */
+@media (width < 1024px) {
+  .path {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-block: var(--space-12) var(--space-16);
+  }
+
+  .path li > div {
+    padding: 0 0 var(--space-12);
+  }
+
+  .path li:last-child > div {
+    padding-bottom: 0;
+  }
+
+  .path .dated {
+    padding: 0 0 0 var(--space-8);
+  }
+
+  .path li > .line {
+    inset: 10px auto -10px 4px;
+    width: 1px;
+    height: auto;
+    animation-name: fade;
+  }
+
+  .path li:last-child > .line {
+    bottom: 0;
+  }
+
+  .goesOn .line {
+    background: linear-gradient(var(--color-ink), transparent);
+  }
+
+  .point {
+    top: 10px;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

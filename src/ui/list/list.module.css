@@ -1,0 +1,321 @@
+/* Every list uses these columns: a label, the title and its line, a detail, and a mark. */
+.list,
+.columns {
+  --columns: var(--column-label) minmax(0, 1fr)
+    calc(var(--column-detail) - var(--gutter) - var(--column-mark)) var(--column-mark);
+  --row-start: calc(var(--column-label) + var(--gutter));
+}
+
+.list {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.plain {
+  --columns: minmax(0, 1fr) calc(var(--column-detail) - var(--gutter) - var(--column-mark))
+    var(--column-mark);
+  --row-start: 0px;
+}
+
+.inset {
+  border-bottom: 0;
+}
+
+.plain .label {
+  display: none;
+}
+
+.entry {
+  position: relative;
+}
+
+.rule {
+  position: absolute;
+  inset: 0 0 auto var(--row-start);
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: 0 50%;
+}
+
+.entry[data-starts-group='true'] > .rule {
+  left: 0;
+}
+
+.underLine > .entry:first-child > .rule {
+  display: none;
+}
+
+.row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: var(--columns);
+  gap: var(--space-1) var(--gutter);
+  align-items: start;
+  width: 100%;
+  padding-block: var(--row-space);
+  scale: none;
+  transition: none;
+}
+
+.label {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding-top: 3px;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+}
+
+.text {
+  display: grid;
+  gap: var(--space-1);
+  transform-origin: 0 50%;
+}
+
+.title {
+  font: var(--type-title);
+  letter-spacing: var(--tracking-title);
+}
+
+.quiet {
+  color: var(--color-ink-secondary);
+}
+
+.note {
+  max-width: 56ch;
+  margin-top: var(--space-2);
+}
+
+.detail {
+  padding-top: 5px;
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+}
+
+/* With nothing to say beside it, a title may use that room. */
+.detail:empty {
+  display: none;
+}
+
+.row:has(> .detail:empty) > .text {
+  grid-column: span 2;
+}
+
+.mark {
+  justify-self: end;
+  margin-top: 6px;
+}
+
+/*
+ * The row under the pointer comes forward by itself, and the others stay as they are: its words turn
+ * to full ink, a line is drawn under it, and a faint light rises from that line where the pointer
+ * is. The light fades out before it reaches an edge, so it never looks like a box.
+ */
+.row::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 var(--row-start);
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(300px 92% at var(--pointer-x, 50%) 100%, var(--light-fade));
+  opacity: 0;
+  mask-image: linear-gradient(90deg, transparent, #000 14% 86%, transparent);
+  transition: opacity var(--duration-move) var(--ease);
+}
+
+.entry::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px var(--row-start);
+  z-index: 1;
+  height: 1px;
+  pointer-events: none;
+  background: var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform var(--duration-move) var(--ease);
+}
+
+.row :is(.quiet, .label, .detail, .note) {
+  transition: color var(--duration-fast);
+}
+
+.entry[data-lit='true']::after {
+  transform: none;
+  transform-origin: 0 50%;
+}
+
+.entry[data-lit='true'] .row :is(.quiet, .label, .detail, .note) {
+  color: var(--color-ink);
+}
+
+@media (hover: hover) {
+  .entry:not([data-open='true']):hover > :is(a, h3) .row::before,
+  .entry:not([data-open='true']):hover > a.row::before {
+    opacity: 0.9;
+  }
+
+  .entry:has(:is(a, button).row):hover::after {
+    transform: none;
+    transform-origin: 0 50%;
+    transition-duration: 900ms;
+  }
+
+  .entry:hover :is(a, button).row :is(.quiet, .label, .detail, .note) {
+    color: var(--color-ink);
+  }
+
+  .entry:hover :is(a, button).row .title {
+    animation: nudge 620ms cubic-bezier(0.3, 0, 0.2, 1) 60ms;
+  }
+
+  .entry:hover > a .mark {
+    color: var(--color-ink);
+    transform: translate(3px, -3px);
+  }
+}
+
+.text,
+.cross {
+  transition: scale var(--duration-move) var(--ease);
+}
+
+:is(a, button).row:active .text {
+  scale: 0.99;
+  transition-duration: var(--duration-press);
+}
+
+:is(a, button).row:active :is(.mark, .cross) {
+  scale: 0.92;
+  transition-duration: var(--duration-press);
+}
+
+/* A plus that turns into a minus. */
+.cross {
+  position: relative;
+  justify-self: end;
+  width: 15px;
+  height: 15px;
+  margin-top: var(--space-2);
+}
+
+.cross::before,
+.cross::after {
+  content: '';
+  position: absolute;
+  inset: 7px 0 auto;
+  height: 1px;
+  background: currentcolor;
+  transition: transform var(--duration-move) var(--ease);
+}
+
+.cross::after {
+  transform: rotate(90deg);
+}
+
+.entry[data-open='true'] .cross::after {
+  transform: none;
+}
+
+.more {
+  display: grid;
+  grid-template-rows: 0fr;
+  grid-template-columns: var(--columns);
+  gap: 0 var(--gutter);
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--duration-move) var(--ease),
+    padding var(--duration-move) var(--ease),
+    visibility 0s var(--duration-move);
+}
+
+.more > div {
+  grid-column: 2 / -1;
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity var(--duration-move) var(--ease);
+}
+
+.plain .more > div {
+  grid-column: 1 / -1;
+}
+
+.entry[data-open='true'] .more {
+  grid-template-rows: 1fr;
+  padding-bottom: var(--space-8);
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.entry[data-open='true'] .more > div {
+  opacity: 1;
+}
+
+@media (scripting: none) {
+  .more {
+    grid-template-rows: 1fr;
+    padding-bottom: var(--space-8);
+    visibility: visible;
+  }
+
+  .more > div {
+    opacity: 1;
+  }
+
+  .cross {
+    display: none;
+  }
+}
+
+@media (width < 768px) {
+  .list,
+  .columns {
+    --columns: minmax(0, 1fr) var(--column-mark);
+    --row-start: 0px;
+  }
+
+  .row {
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .label {
+    grid-column: 1 / -1;
+    padding: 0;
+  }
+
+  .label:empty {
+    display: none;
+  }
+
+  .row > .text,
+  .row:has(> .detail:empty) > .text {
+    grid-column: 1;
+  }
+
+  .mark,
+  .cross {
+    grid-column: 2;
+  }
+
+  /* Last, so that the mark stays beside the title. */
+  .detail {
+    grid-column: 1 / -1;
+    order: 1;
+    padding: 0;
+  }
+
+  .more > div {
+    grid-column: 1 / -1;
+  }
+
+  .entry[data-open='true'] .more {
+    padding-bottom: var(--space-6);
+  }
+}
+
+@keyframes nudge {
+  38% {
+    transform: translateX(8px);
+  }
+}

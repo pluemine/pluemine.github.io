@@ -1,0 +1,90 @@
+/* The dialog itself does not fade. The picture moves, and what is around it fades. */
+.viewer {
+  overflow: hidden;
+  background: none;
+  outline: none;
+  opacity: 1;
+  transition: none;
+}
+
+.viewer::backdrop {
+  background: var(--color-canvas);
+}
+
+/* The picture is always whole, sized by the screen and by its own shape. */
+.content {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-6) var(--page-margin) var(--space-8);
+}
+
+.content > img {
+  place-self: center;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: var(--radius-medium);
+  transform-origin: 0 0;
+  transition: opacity var(--duration-fast);
+}
+
+.content > img[data-changing='true'] {
+  opacity: 0;
+}
+
+.bar {
+  display: flex;
+  gap: var(--space-6);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bar:last-child {
+  min-height: 52px;
+}
+
+.bar h2 {
+  font: var(--type-lead);
+  letter-spacing: var(--tracking-lead);
+}
+
+.detail {
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+}
+
+.close,
+.steps {
+  margin-right: calc(var(--space-3) * -1);
+}
+
+.steps {
+  display: flex;
+  gap: var(--space-1);
+}
+
+@media (width < 768px) {
+  .content {
+    padding-block: var(--space-2) var(--space-6);
+  }
+
+  .bar:last-child {
+    align-items: flex-start;
+    min-height: 92px;
+  }
+}
+
+/* A phone on its side has little height. */
+@media (height < 521px) {
+  .content {
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-6) var(--space-3);
+  }
+
+  .bar:last-child {
+    min-height: var(--control-size);
+  }
+}

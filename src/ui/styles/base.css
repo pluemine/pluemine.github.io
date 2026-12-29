@@ -79,7 +79,7 @@
   }
 
   [hidden] {
-    display: none !important;
+    display: none;
   }
 
   /* A dialog fills the screen and fades in and out. */

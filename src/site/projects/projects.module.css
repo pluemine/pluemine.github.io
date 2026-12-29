@@ -1,0 +1,19 @@
+.starred {
+  white-space: nowrap;
+}
+
+/* Filled, so that it does not look like something to press. */
+.star {
+  display: inline-block;
+  margin-left: var(--space-2);
+  vertical-align: -0.08em;
+  fill: currentcolor;
+}
+
+.now {
+  color: var(--color-ink);
+}
+
+.cut {
+  padding-bottom: var(--row-space);
+}
