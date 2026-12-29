@@ -1,0 +1,61 @@
+/* Sizes are shares of the cover, so that a drawing looks the same at every size. */
+.drawing,
+.codes {
+  position: absolute;
+  inset: 0;
+  padding: 7cqw;
+}
+
+.drawing {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lines {
+  display: grid;
+  gap: max(9px, 3.4cqw);
+}
+
+.lines i {
+  height: 1px;
+  background: var(--color-ink-muted);
+  transform-origin: 0 50%;
+}
+
+.lines i[data-marked='true'] {
+  height: 3px;
+  background: var(--color-ink);
+  border-radius: var(--radius-full);
+}
+
+.value {
+  font-size: 16cqw;
+  font-weight: 300;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+}
+
+/* The light shows through the letters. */
+.codes {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  align-content: space-between;
+  justify-content: space-between;
+  font-size: 6.6cqw;
+  font-weight: 300;
+  line-height: 1;
+  color: transparent;
+  letter-spacing: -0.02em;
+  background: radial-gradient(
+    46cqw circle at var(--lean-x) var(--lean-y),
+    var(--color-ink) 20%,
+    var(--color-ink-muted)
+  );
+  background-clip: text;
+}
+
+.codes[data-many='true'] {
+  grid-template-columns: repeat(6, auto);
+  font-size: 4.4cqw;
+}

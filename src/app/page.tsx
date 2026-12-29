@@ -10,6 +10,7 @@ import { SitePage } from '@/site/frame/site-page';
 import { Facts } from '@/site/home/facts';
 import { Hero } from '@/site/home/hero';
 import { Projects } from '@/site/projects/projects';
+import { Writing } from '@/site/writing/writing';
 
 type SectionId = Site['sections'][number]['id'];
 
@@ -21,7 +22,7 @@ const sections: Record<SectionId, (title: string, content: Content) => ReactNode
   about: () => null,
   certificates: (title, { certificates }) =>
     certificates.length > 0 && <Certificates title={title} certificates={certificates} />,
-  writing: () => null,
+  writing: (title, { posts }) => posts.length > 0 && <Writing title={title} posts={posts} />,
   contact: () => null,
 };
 
