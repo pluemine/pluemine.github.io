@@ -1,0 +1,175 @@
+[
+  {
+    "id": "siametrics",
+    "title": "Data Science & AI Engineer",
+    "company": "Siametrics Consulting",
+    "type": "full-time",
+    "start": "2024-10",
+    "result": "AI and data applications from end to end: language-model systems, evaluation, document processing, pipelines, APIs and the interfaces on top.",
+    "points": [
+      {
+        "icon": "file-search",
+        "title": "Credit Application",
+        "text": [
+          "Developed the AI-assisted competitor analysis section for credit application reporting, transforming financial and business data into structured peer-benchmarking insights across financial performance, key business indicators, and project-level comparisons",
+          "Built AI workflows for competitor analysis using document extraction, prompt engineering, and structured LLM outputs to support credit analysts in reviewing and comparing businesses",
+          "Engineered a centralized document-processing pipeline shared across multiple credit application sections, reducing duplicated OCR/inference workloads, processing costs, and manual preparation effort"
+        ]
+      },
+      {
+        "icon": "clipboard-check",
+        "title": "AI Evaluation Platform",
+        "text": "Built an AI evaluation platform with application connectors to capture model outputs, compare them against predefined test sets, and streamline QA, regression testing, and production quality validation"
+      },
+      {
+        "icon": "messages-square",
+        "title": "AI Chatbots & Analytics",
+        "text": [
+          "Developed conversational AI systems for capital markets and tourism using Python, LangChain, Langfuse, Pinecone, and RAG, with multi-stage search, query rewriting, hybrid retrieval, evaluation, and grounded web search",
+          "Built chatbot UX/UI and a natural-language-to-visualization pipeline covering query generation, validation, summarization, and chart generation"
+        ]
+      },
+      {
+        "icon": "landmark",
+        "title": "Financial & Banking Dashboard",
+        "text": [
+          "Designed and enhanced UX/UI, frontend components, and business flows for a financial application used across internal branches nationwide, using Next.js, Tailwind CSS, reusable components, and centralized business logic",
+          "Developed complex BigQuery analytics using aggregation, CUBE operations, and Slowly Changing Dimensions (SCD) to support dashboards and business requirements"
+        ]
+      }
+    ],
+    "tools": ["Python", "LangChain", "Langfuse", "Pinecone", "Next.js", "Tailwind CSS", "BigQuery"]
+  },
+  {
+    "id": "openthaigpt",
+    "title": "AI Engineer",
+    "company": "OpenThaiGPT",
+    "type": "internship",
+    "start": "2024-08",
+    "end": "2024-09",
+    "result": "Text generation up to 4.58x faster, up to 40 million training samples, and a Thai-English OCR model that beat the base TrOCR.",
+    "points": [
+      {
+        "text": "Built an OCR project with the OpenThai team, developing data generation, distributed model training, and evaluation workflows for Thai-English OCR"
+      },
+      {
+        "text": "Engineered a high-performance random text generation tool in Python, achieving up to 4.58x faster generation compared with a baseline using Python's standard random module, while reducing memory usage"
+      },
+      {
+        "text": "Designed and implemented an image generation pipeline using multithreading, asynchronous processing, and image augmentation techniques to maximize efficiency on AMD EPYC processors, incorporating checkpoint and resume functionality to generate up to 40 million image-text training samples"
+      },
+      {
+        "text": "Developed and fine-tuned an OCR model pipeline using PyTorch Lightning with DistributedDataParallel (DDP) on the LANTA Supercomputer, optimizing performance and scalability across multiple nodes and NVIDIA A100 GPUs, with checkpoint and resume support and pre-trained model saving and loading"
+      },
+      {
+        "text": "Evaluated OCR performance using Character Error Rate (CER) and established category-level benchmarks, with the lightweight model outperforming the base TrOCR model and multiple evaluated open-source OCR baselines"
+      },
+      {
+        "text": "Developed a lightweight multilingual OCR model designed to handle English, Thai, and mixed Thai-English text within the same sentence"
+      }
+    ]
+  },
+  {
+    "id": "super-ai-engineer",
+    "title": "Super AI Engineer Season 4",
+    "company": "Artificial Intelligence Association of Thailand",
+    "type": "bootcamp",
+    "start": "2024-04",
+    "end": "2024-06",
+    "result": "Silver medal, after hackathons in image captioning, table questions, signal processing and data science.",
+    "points": [
+      {
+        "text": "Analyzed data, performed data cleansing, engineered features, and optimized code to enhance the efficiency of the data cleansing process"
+      },
+      {
+        "text": "Designed prompts with examples and explanations for various LLM tasks to ensure the output aligns precisely with desired outcomes"
+      },
+      {
+        "text": "Competed in an advanced hackathon focusing on diverse technological domains, including Image Captioning, Internet of Things (IoT) devices, Table Query Analysis (QA), Signal Processing, Image Classification, and Data Science. The competition encompassed a broad spectrum of cutting-edge technologies and analytical methodologies"
+      },
+      {
+        "text": "Studied LANTA and parallel computing techniques, and adapted code to use maximum performance and memory, reducing processing time significantly"
+      }
+    ]
+  },
+  {
+    "id": "aiat",
+    "title": "UX/UI Designer",
+    "company": "Artificial Intelligence Association of Thailand",
+    "type": "part-time",
+    "start": "2023-10",
+    "end": "2024-04",
+    "result": "Launched the AIAT MOOC, now past 3,000 active users, and designed Nerth AI.",
+    "points": [
+      {
+        "text": "Collaborated closely with AIAT developers, project managers, and product owners to ensure the platform met stakeholder requirements and exceeded expectations"
+      },
+      {
+        "text": "Managed tasks and deadlines for the development team using GitHub issues and other project management tools, streamlining workflows and enhancing productivity"
+      },
+      {
+        "text": "Conducted comprehensive analysis of product requirements and user needs to develop an intuitive and effective prototype and user flow"
+      },
+      {
+        "text": "Successfully launched the AIAT MOOC platform, attracting and engaging over 3,000 active users since its release"
+      },
+      {
+        "text": "Designed Nerth AI, a no-code/low-code platform enabling end-to-end data analytics and machine learning pipelines, from data selection and extraction through model training, prediction, and deployment"
+      }
+    ]
+  },
+  {
+    "id": "playtorium",
+    "title": "UX/UI Designer",
+    "company": "Playtorium Solutions",
+    "type": "full-time",
+    "start": "2021-06",
+    "end": "2024-04",
+    "result": "Insurance, bond registration and online learning platforms, plus internal company sites in React.",
+    "points": [
+      {
+        "text": "Conducted requirement analysis and designed various software platforms for diverse domains, including financial platforms for insurance applications, bond registration, and Learning Management Systems (LMS) for online education"
+      },
+      {
+        "text": "Guided customers and key stakeholders through comprehensive demonstrations of user flows and interactive prototypes, presenting clear explanations of design decisions and functionality while actively collecting and incorporating feedback to refine the final product"
+      },
+      {
+        "text": "Engineered and implemented internal company websites using ReactJS, leveraging modern web development frameworks to create responsive, efficient, and user-friendly platforms that streamlined internal processes, improved communication, and enhanced overall company productivity"
+      }
+    ]
+  },
+  {
+    "id": "showhopper",
+    "title": "UX/UI Designer",
+    "company": "Showhopper",
+    "type": "part-time",
+    "start": "2021-01",
+    "end": "2021-06",
+    "result": "User research, show booking on any device, and sign-up straight from LINE.",
+    "points": [
+      {
+        "text": "Led in-depth user experience research, using various methods to study how customers interact with our products, identifying key issues, and using these insights to improve our designs and make them more user-friendly"
+      },
+      {
+        "text": "Created and built an advanced website that makes it easy for users to sign up, preview shows, and book tickets, ensuring it works well on all types of devices"
+      },
+      {
+        "text": "Designed a user-friendly process for people to move from LINE's menu to completing their registration, creating detailed step-by-step plans to ensure the process was simple and effective for all users"
+      }
+    ]
+  },
+  {
+    "id": "ayudhya",
+    "title": "RPA Developer",
+    "company": "Ayudhya Capital Services",
+    "type": "internship",
+    "start": "2020-06",
+    "end": "2020-08",
+    "result": "A robotic process that screens and moves data for the fraud department.",
+    "points": [
+      {
+        "text": "Developed and analyzed a pipeline for a robotic program within the fraud department, streamlining cron job transfers and data screening across departments"
+      }
+    ]
+  }
+]

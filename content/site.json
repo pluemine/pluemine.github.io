@@ -1,0 +1,30 @@
+{
+  "url": "https://pluemine.github.io",
+  "logo": "PM/",
+  "sections": [
+    {
+      "id": "projects",
+      "title": "Projects"
+    },
+    {
+      "id": "experience",
+      "title": "Experience"
+    },
+    {
+      "id": "about",
+      "title": "About"
+    },
+    {
+      "id": "certificates",
+      "title": "Certificates"
+    },
+    {
+      "id": "writing",
+      "title": "Writing"
+    },
+    {
+      "id": "contact",
+      "title": "Contact"
+    }
+  ]
+}

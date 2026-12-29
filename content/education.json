@@ -1,0 +1,17 @@
+[
+  {
+    "id": "chulalongkorn",
+    "school": "Chulalongkorn University",
+    "degree": "Bachelor of Engineering in Computer Engineering",
+    "honors": "Second Class Honors",
+    "start": "2017-08",
+    "end": "2020-05"
+  },
+  {
+    "id": "saint-gabriel",
+    "school": "Saint Gabriel's College",
+    "degree": "Mathematical Sciences",
+    "start": "2005-05",
+    "end": "2016-05"
+  }
+]
