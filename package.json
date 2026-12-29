@@ -9,7 +9,12 @@
   },
   "scripts": {
     "dev": "next dev -H 127.0.0.1",
-    "build": "next build"
+    "build": "next build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint --max-warnings=0 .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check": "pnpm format:check && pnpm typecheck && pnpm lint && pnpm build"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -17,9 +22,16 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@next/eslint-plugin-next": "16.5.3",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "typescript": "6.0.3"
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.13.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0"
   }
 }
