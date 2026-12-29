@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { fontVariables } from '@/ui/fonts';
+import { HeadScript } from '@/ui/head-script';
 import '@/ui/styles/index.css';
 
 export const metadata: Metadata = {
@@ -9,7 +10,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={fontVariables} data-scroll-behavior="smooth">
+    // The script changes attributes of this element before React starts.
+    <html
+      lang="en"
+      className={fontVariables}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <head>
+        <HeadScript />
+      </head>
       <body>{children}</body>
     </html>
   );

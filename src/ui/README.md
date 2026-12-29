@@ -12,9 +12,13 @@ It needs Next.js, React and `lucide`. In the root layout:
 
 ```tsx
 import { fontVariables } from '@/ui/fonts';
+import { HeadScript } from '@/ui/head-script';
 import '@/ui/styles/index.css';
 
-<html lang="en" className={fontVariables} data-scroll-behavior="smooth">
+<html lang="en" className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
+  <head>
+    <HeadScript />
+  </head>
   <body>{children}</body>
 </html>;
 ```
