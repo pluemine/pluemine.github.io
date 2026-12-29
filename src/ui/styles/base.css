@@ -82,6 +82,36 @@
     display: none !important;
   }
 
+  /* A dialog fills the screen and fades in and out. */
+  dialog {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    color: inherit;
+    background: var(--color-canvas);
+    border: 0;
+    opacity: 0;
+    transition:
+      opacity var(--duration-move) var(--ease),
+      overlay var(--duration-move) allow-discrete,
+      display var(--duration-move) allow-discrete;
+  }
+
+  dialog[open] {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+    }
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   ::selection {
     color: var(--color-canvas);
     background: var(--color-ink);

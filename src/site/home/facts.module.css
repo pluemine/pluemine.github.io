@@ -1,0 +1,86 @@
+.facts {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--gutter);
+  padding-block: var(--section-space);
+}
+
+.fact {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.fact svg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 25 / 6;
+  margin-bottom: var(--space-6);
+  overflow: visible;
+  stroke: currentcolor;
+}
+
+.fact path {
+  vector-effect: non-scaling-stroke;
+  transform-box: fill-box;
+}
+
+.upright {
+  transform-origin: 50% 100%;
+}
+
+.dot {
+  fill: currentcolor;
+  stroke: none;
+}
+
+.before {
+  color: var(--color-ink-muted);
+}
+
+.after {
+  stroke-width: 3;
+}
+
+.value {
+  position: relative;
+  justify-self: start;
+  font: var(--type-display);
+  letter-spacing: var(--tracking-display);
+}
+
+/* In the space above the value, so that values side by side stay on one line. */
+.value small {
+  position: absolute;
+  bottom: calc(100% + var(--space-1));
+  left: 2px;
+  font: var(--type-caption);
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--color-ink-secondary);
+}
+
+.fact p {
+  max-width: 30ch;
+  color: var(--color-ink-secondary);
+}
+
+.note {
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+  text-wrap: balance;
+}
+
+@media (768px <= width < 1024px) {
+  .value {
+    font-size: 44px;
+  }
+}
+
+@media (width < 768px) {
+  .facts {
+    grid-auto-flow: row;
+    gap: var(--space-16);
+  }
+}
