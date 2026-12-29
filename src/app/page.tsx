@@ -1,17 +1,12 @@
 import { getContent } from '@/content/read';
 import { SitePage } from '@/site/frame/site-page';
-import { revealGroup } from '@/ui/reveal/enter';
-import { Words } from '@/ui/words/words';
+import { Hero } from '@/site/home/hero';
 
 export default function Home() {
-  const { profile } = getContent();
+  const { site, profile } = getContent();
   return (
     <SitePage>
-      <div className="container" {...revealGroup}>
-        <h1>
-          <Words text={profile.headline} />
-        </h1>
-      </div>
+      <Hero profile={profile} sections={site.sections} />
     </SitePage>
   );
 }
